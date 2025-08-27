@@ -4,6 +4,8 @@ The first open source patch for a delivery goods app in Vietnam, made by Cuynu w
 
 My aims is to improve original ViettelPost app, remove annoying features like startup animation, first startup ugly video which literally make your mom mad and more :>
 
+Licensed as MIT License.
+
 ## Requirements
 - Any actual Linux environment (Arch Linux based recommended)
 - WSL are not supported due to compiling issue.
