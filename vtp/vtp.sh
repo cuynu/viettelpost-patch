@@ -113,7 +113,7 @@ repack_vtp() {
         java -jar tools/apksign.jar -a vtpout_apk/ViettelPost_SelfPatched_unsigned.apk --ks pubkey/publicvtp.jks --ksAlias publicvtp --ksKeyPass public123 --ksPass public123 -o vtpout_apk/ 
         rm -f 'vtpout_apk/ViettelPost_SelfPatched_unsigned-aligned-signed.apk.idsig'
         rm -f 'vtpout_apk/ViettelPost_SelfPatched_unsigned.apk'
-        mv 'ViettelPost_SelfPatched_unsigned-aligned-signed.apk' 'ViettelPost_SelfPatched.apk'
+        mv 'vtpout_apk/ViettelPost_SelfPatched_unsigned-aligned-signed.apk' 'vtpout_apk/ViettelPost_SelfPatched.apk'
     ) && {
         good 'Completed! Repacked APK are saved as [vtpout_apk/ViettelPost_SelfPatched.apk] !!!'
         good 'If you are facing issues, report it on Telegram [@vtp_patch] or Disroot Forgejo : viettelpost-patch !!'
