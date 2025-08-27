@@ -62,10 +62,13 @@ clear
 download_tools() {
     apktool_link="https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.12.0.jar"
     apkeditor_link="https://github.com/REAndroid/APKEditor/releases/download/V1.4.5/APKEditor-1.4.5.jar"
+    uber_apksigner_link="https://github.com/patrickfav/uber-apk-signer/releases/download/v1.3.0/uber-apk-signer-1.3.0.jar"
 
     cd tools && rm -rf ./*.jar
     wget -q --show-progress -O apktool.jar "$apktool_link" || err "downloading apktool failed"
     wget -q --show-progress -O apkeditor.jar "$apkeditor_link" || err "downloading apkeditor failed"
+    wget -q --show-progress -O apksign.jar "$uber_apksigner_link" || err "downloading uber_apksigner failed"
+
     cd .. 
 }
 
@@ -95,6 +98,9 @@ unpack_vtp() {
     java -jar tools/apktool.jar d vtpapk/*.apk -o vtpapk/vtpapk_unpacked -j"$(nproc)" || { err "Unpacking failed !" ; return 1 ; }
     info "Creating [vtp_info] folder..."
     mkdir 'vtpapk/vtpapk_unpacked/assets/vtp_info/'
+    info "Removing unused libraries..."
+    rm -rf 'vtpapk/vtpapk_unpacked/lib/x86'
+    rm -rf 'vtpapk/vtpapk_unpacked/lib/x86_64'
 }
 
 repack_vtp() {
@@ -103,7 +109,11 @@ repack_vtp() {
     echo "Compiled by ViettelPost Patcher on $(uname -s -r) with commit $COMMIT at $(date). That's all xD" > 'vtpapk/vtpapk_unpacked/assets/vtp_info/vtpinfo.txt'
     (
         set -e
-        java -jar tools/apktool.jar b vtpapk/vtpapk_unpacked -o vtpout_apk/ViettelPost_SelfPatched.apk -j"$(nproc)"
+        java -jar tools/apktool.jar b vtpapk/vtpapk_unpacked -o vtpout_apk/ViettelPost_SelfPatched_unsigned.apk -j"$(nproc)"
+        java -jar tools/apksign.jar -a vtpout_apk/ViettelPost_SelfPatched_unsigned.apk --ks pubkey/publicvtp.jks --ksAlias publicvtp --ksKeyPass public123 --ksPass public123 -o vtpout_apk/ 
+        rm -f 'vtpout_apk/ViettelPost_SelfPatched_unsigned-aligned-signed.apk.idsig'
+        rm -f 'vtpout_apk/ViettelPost_SelfPatched_unsigned.apk'
+        mv 'ViettelPost_SelfPatched_unsigned-aligned-signed.apk' 'ViettelPost_SelfPatched.apk'
     ) && {
         good 'Completed! Repacked APK are saved as [vtpout_apk/ViettelPost_SelfPatched.apk] !!!'
         good 'If you are facing issues, report it on Telegram [@vtp_patch] or Disroot Forgejo : viettelpost-patch !!'
@@ -179,7 +189,7 @@ do
         ;;
         'Install patched app' ) 
             info "Installing, please wait..."
-            adb install 'vtpout_apk/ViettelPost_SelfPatched.apk'
+            adb install 'vtpout_apk/ViettelPost_SelfPatched_signed.apk'
         ;;
 
 
