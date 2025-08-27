@@ -126,7 +126,7 @@ convert_apkm() {
 }
 
 run_patcher() {
-    is_unpacked_lib && bash ./parse.sh && bash ./patch.sh
+    vtp_apk_exist && bash ./parse.sh && bash ./patch.sh
 }
 
 # Banner 
@@ -142,14 +142,14 @@ echo --------------------------------------------------------------------
 
 # Main functions      
 PS3='Please select options to continue : '
-select opt in 'Pull latest commit' 'Unpack APK' 'Convert apks to apk' 'Repack APK' 'Install patched app' 'Patch App' 'Launch ViettelPost' 'Force close ViettelPost' 'Clear ViettelPost app data' 'Clean patched app' 'Download tools' 'Exit'
+select opt in 'Pull latest commit' 'Unpack APK' 'Convert apkm to apk' 'Repack APK' 'Install patched app' 'Patch App' 'Launch ViettelPost' 'Force close ViettelPost' 'Clear ViettelPost app data' 'Clean patched app' 'Download tools' 'Exit'
 do
     case "$opt" in
         'Download tools' )   download_tools ;;
         'Unpack APK' )       unpack_vtp ;;
         'Repack APK' )       repack_vtp ;;
         'Patch App' )        run_patcher ;;
-        'Convert apks to apk' ) convert_apkm ;;
+        'Convert apkm to apk' ) convert_apkm ;;
         'Clear ViettelPost app data' )
             info "Clearing [com.viettel.ViettelPost] data..."
             adb shell pm clear com.viettel.ViettelPost
@@ -176,6 +176,10 @@ do
             rm -f vtpapk/*.apks
             rm -rf vtpapk/vtpapk_unpacked
             info "Cleared !"
+        ;;
+        'Install patched app' ) 
+            info "Installing, please wait..."
+            adb install 'vtpout_apk/ViettelPost_SelfPatched.apk'
         ;;
 
 
