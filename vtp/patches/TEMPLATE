@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# PATCHNAME: 
+# shellcheck disable=SC1091
+. "$DIRPATH"/common.sh
