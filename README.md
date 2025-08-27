@@ -14,8 +14,6 @@ My aims is to improve original ViettelPost app, remove annoying features like st
 - `figlet` for showing banner (optional)
 
 ## Usage
-
-## Usage
 - Go to home directory, then clone repository first
 ```
 cd ~
