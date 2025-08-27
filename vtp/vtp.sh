@@ -189,7 +189,7 @@ do
         ;;
         'Install patched app' ) 
             info "Installing, please wait..."
-            adb install 'vtpout_apk/ViettelPost_SelfPatched_signed.apk'
+            adb install 'vtpout_apk/ViettelPost_SelfPatched.apk'
         ;;
 
 
