@@ -27,7 +27,7 @@ applyPatch() {
     good "Applying patch [$opt]"
     if bash "$2" ; then
         good "Patch [$opt] applied successfully"
-        echo "Patch applied by ViettelPost Patcher on $(uname -s -r) with commit : $(git rev-parse --short HEAD) at $(date)." > "vtpapk/vtapk_unpacked/assets/vtp_info/$1.inf"
+        echo "Patch applied by ViettelPost Patcher on $(uname -s -r) with commit : $(git rev-parse --short HEAD) at $(date)." > "vtpapk/vtpapk_unpacked/assets/vtp_info/$1.inf"
     else
         err "Patch [$opt] failed"
     fi
@@ -47,7 +47,7 @@ for f in patches/*.sh ; do
 
     pname=${pname//[^a-zA-Z0-9_& ]/}
 
-    #echo "$f|$pname|$minver|$maxver"
+    #echo "$f|$pname
 
     [ -n "$pname" ] || {
         warn "[parser] $f missing PATCHNAME, not adding"
