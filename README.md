@@ -8,7 +8,7 @@ Licensed as MIT License.
 
 ## Requirements
 - Any actual Linux environment (Arch Linux based recommended)
-- WSL are not supported due to compiling issue.
+- No support for macOS & WSL & Termux.
 - Little knowledge about terminal commands
 - `android-tools` `wget` for Arch/Fedora based and `android-sdk-platform-tools` for Debian based
 - `git` installed
