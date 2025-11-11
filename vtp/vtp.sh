@@ -164,6 +164,8 @@ do
             info "Clearing [com.viettel.ViettelPost] data..."
             adb shell pm clear com.viettel.ViettelPost
             adb shell am start -n com.viettel.ViettelPost/com.viettel.viettelpost.RNActivity.ReactNativeActivity
+            # Recent changes
+            adb shell am start -n com.viettel.ViettelPost/com.viettel.viettelpost.MainActivity
             info "Cleared !"
         ;;
     
@@ -174,6 +176,7 @@ do
         ;;
         'Launch ViettelPost' )
             adb shell am start -n com.viettel.ViettelPost/com.viettel.viettelpost.RNActivity.ReactNativeActivity
+            adb shell am start -n com.viettel.ViettelPost/com.viettel.viettelpost.MainActivity
         ;;
         'Force close ViettelPost' )
             adb shell am force-stop com.viettel.ViettelPost
